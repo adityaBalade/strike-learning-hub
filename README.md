@@ -16,9 +16,6 @@ This repo is a student-friendly, static website built only with HTML & CSS. It i
 ## How to use
 Unzip the package and open `index.html` in any modern browser. No build step required.
 
-## Notes for judges
+## Notes 
 - All interactive behavior is implemented using CSS only (checkbox & radio hacks and `<details>`).
 - This is intentionally lightweight and accessible — a good baseline for a student's project.
-
----
-Built for a hackathon.
