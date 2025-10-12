@@ -1,0 +1,26 @@
+Strike — TECH_NOTE (short)
+
+Everything is pure HTML & CSS.
+Techniques & highlights used:
+- CSS variables for theme tokens and easy customization.
+- Flexbox & CSS Grid for responsive layout and cards.
+- Radio + checkbox hacks for Tabs, Modal, and mobile navigation (no JS).
+- <details>/<summary> element for accessible accordions (syllabus, curriculum).
+- CSS-only modal using a hidden checkbox (#signup-modal).
+- Responsive breakpoints with media queries. Print-friendly basics included.
+- Focus-visible and skip-link for accessibility improvements.
+- Included multiple pages (index, about, courses, resources, contact) to mimic a professional site structure.
+- Assets are lightweight SVGs (logo + Webtech).
+
+Files included:
+- index.html, learn.html
+- pages/about.html, pages/courses.html, pages/resources.html, pages/contact.html
+- css/styles.css
+- assets/StrikeLogo.png, assets/Earth.png
+- TECH_NOTE.txt, README.md
+
+How to demo locally:
+1. Unzip and open index.html in a browser (no server required).
+2. Or serve with a simple static server if you prefer (optional).
+
+Thank you!

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Strike — Learn HTML & CSS</title>
+  <meta name="description" content="Strike — a student-first platform to learn HTML & CSS. Pure HTML & CSS, accessible, responsive, and packed with projects.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-grid">
+      <a class="brand" href="index.html" aria-label="Strike homepage">
+        <img src="assets/StrikeLogo.png" alt="Strike logo" class="logo">
+        <div class="brand-text"><span class="brand-name">Strike</span><span class="brand-tag">Learn HTML & CSS</span></div>
+      </a>
+
+      <!-- Mobile menu toggle (CSS-only) -->
+      <input id="menu-toggle" type="checkbox" class="menu-toggle" aria-hidden="true">
+      <label for="menu-toggle" class="menu-btn" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" role="navigation" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="pages/courses.html">Courses</a></li>
+          <li><a href="pages/resources.html">Resources</a></li>
+          <li><a href="learn.html">Learn</a></li>
+<li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="cta-actions">
+        <a href="pages/courses.html" class="btn btn-primary">Get Started</a>
+        <a href="#tech-note" class="btn btn-ghost">Tech note</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Strike — Learn HTML & CSS the right way</h1>
+        <p class="lead">Build real projects, learn modern layout techniques (Flexbox, Grid), responsive patterns, and CSS-only interactions. Perfect for freshers, students and beginners who want a professional portfolio.</p>
+
+        <div class="hero-ctas">
+          <a href="pages/courses.html" class="btn btn-xl">Start Learning</a>
+          <!-- modal via checkbox hack -->
+          <label for="signup-modal" class="btn btn-outline">Quick Signup</label>
+        </div>
+
+        <ul class="features-list">
+          <li><strong>Hands-on projects</strong> — build portfolio-ready pages.</li>
+          <li><strong>Accessible markup</strong> — semantic HTML & ARIA-first.</li>
+          <li><strong>Live templates</strong> — copy & customize templates.</li>
+        </ul>
+      </div>
+      <div class="hero-right" aria-hidden="true">
+        <img src="assets/Earth.png" alt="" class="hero-illustration">
+      </div>
+    </section>
+
+    <section class="cards" aria-labelledby="why-title">
+      <h2 id="why-title">Why Strike</h2>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Project-first learning</h3>
+          <p>Every course includes mini-projects: landing pages, forms, component libraries, and a final capstone project.</p>
+        </article>
+        <article class="card">
+          <h3>CSS-only interactive patterns</h3>
+          <p>Accordion, tabs, modal, and navigation — all built using CSS techniques.</p>
+        </article>
+        <article class="card">
+          <h3>Starter templates</h3>
+          <p>Download production-ready templates to jumpstart your portfolio.</p>
+        </article>
+        <article class="card">
+          <h3>Resume & Interview help</h3>
+          <p>Guides for building an interviews-ready portfolio and common front-end questions.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="courses-preview" aria-labelledby="courses-title">
+      <h2 id="courses-title">Courses (Preview)</h2>
+      <p class="muted">Structured in levels — Beginner, Intermediate, Advanced. Each level includes 5+ hours of guided work and projects.</p>
+
+      <!-- Tabs using radio inputs (CSS-only) -->
+      <div class="tabs" role="tablist" aria-label="Course levels">
+        <input type="radio" name="level" id="level-beginner" checked hidden>
+        <input type="radio" name="level" id="level-intermediate" hidden>
+        <input type="radio" name="level" id="level-advanced" hidden>
+
+        <div class="tab-controls">
+          <label for="level-beginner" role="tab" aria-controls="panel-beginner">Beginner</label>
+          <label for="level-intermediate" role="tab" aria-controls="panel-intermediate">Intermediate</label>
+          <label for="level-advanced" role="tab" aria-controls="panel-advanced">Advanced</label>
+        </div>
+
+        <div class="tab-panels">
+          <div id="panel-beginner" class="tab-panel">
+            <article class="course-card">
+              <h3>HTML Basics → Build a Landing Page</h3>
+              <p class="muted">Elements, semantic structure, forms, accessibility basics.</p>
+              <details>
+                <summary>View syllabus</summary>
+                <ul>
+                  <li>HTML elements and semantics</li>
+                  <li>Forms and validation (HTML-only)</li>
+                  <li>Accessible images & ALT text</li>
+                </ul>
+              </details>
+              <a href="pages/courses.html#beginner" class="btn btn-sm">Open course</a>
+            </article>
+          </div>
+
+          <div id="panel-intermediate" class="tab-panel">
+            <article class="course-card">
+              <h3>Responsive Layouts — Flexbox & Grid</h3>
+              <p class="muted">Modern layouts, responsive patterns, container sizing.</p>
+              <details>
+                <summary>View syllabus</summary>
+                <ul>
+                  <li>Flexbox playground</li>
+                  <li>Grid layouts & responsiveness</li>
+                  <li>CSS utility patterns</li>
+                </ul>
+              </details>
+              <a href="pages/courses.html#intermediate" class="btn btn-sm">Open course</a>
+            </article>
+          </div>
+
+          <div id="panel-advanced" class="tab-panel">
+            <article class="course-card">
+              <h3>Design Systems & Advanced CSS</h3>
+              <p class="muted">Custom properties, components, CSS animations, and print styles.</p>
+              <details>
+                <summary>View syllabus</summary>
+                <ul>
+                  <li>Design tokens (CSS variables)</li>
+                  <li>Advanced selectors & clamp()</li>
+                  <li>CSS-only components & patterns</li>
+                </ul>
+              </details>
+              <a href="pages/courses.html#advanced" class="btn btn-sm">Open course</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-large" aria-hidden="false">
+      <div class="cta-inner">
+        <h2>Ready to build your first page?</h2>
+        <p class="muted">Join Strike and start building a portfolio that stands out.</p>
+        <div class="cta-actions">
+          <a href="pages/courses.html" class="btn btn-primary">Browse Courses</a>
+          <a href="pages/resources.html" class="btn btn-ghost">Free Resources</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-note" id="tech-note">
+      <h2>Technique note</h2>
+      <p class="muted">This site is built with pure HTML & CSS. Interactive items (navigation, modal, tabs, accordions) use the CSS checkbox/radio hacks and the native <code>&lt;details&gt;</code> element for accessibility.</p>
+      <p class="muted">See <code>TECH_NOTE.txt</code> for a quick summary.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Strike</strong>
+        <p class="muted">A student-first platform to learn HTML & CSS —  Learn, and build with confidence!</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul class="muted">
+          <li><a href="pages/courses.html">Courses</a></li>
+          <li><a href="pages/resources.html">Resources</a></li>
+          <li><a href="pages/about.html">About</a></li>
+          <li><a href="learn.html">Learn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p class="muted">Email: <a href="mailto:adityabalade80@email.com">adityabalade80@email.com</a></p>
+        <p class="muted">Follow: <span class="accent">@strike</span></p>
+      </div>
+    </div>
+    <div class="legal container">
+      <small class="muted">© 2025 Strike — All Right Reserved</small>
+    </div>
+  </footer>
+
+  <!-- Signup modal (CSS-only) -->
+  <input type="checkbox" id="signup-modal" hidden>
+  <div class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <label for="signup-modal" class="modal-backdrop" tabindex="-1"></label>
+    <div class="modal-panel">
+      <label for="signup-modal" class="modal-close" aria-label="Close">&times;</label>
+      <h3 id="modal-title">Quick Signup</h3>
+      <p class="muted">Enter your details and we'll email you a starter pack (no spam!).</p>
+      <form action="mailto:hello@strike.dev" method="post" enctype="text/plain" class="modal-form">
+        <label>Full name<input type="text" name="name" required></label>
+        <label>Email<input type="email" name="email" required></label>
+        <label>What do you want to learn?<textarea name="goal" rows="3"></textarea></label>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">Send</button>
+          <label for="signup-modal" class="btn btn-ghost">Cancel</label>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

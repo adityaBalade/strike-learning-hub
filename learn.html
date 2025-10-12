@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Learn HTML & CSS — Strike Learning Hub</title>
+<meta name="description" content="Curated HTML & CSS tutorials" />
+<style>
+  /* Neon Strike - learn.html */
+  :root{
+    --bg:#04040a;
+    --panel:#071029;
+    --muted:#b7d2ff;
+    --glass: rgba(255,255,255,0.03);
+    --neon-pink: #ff3ca6;
+    --neon-cyan: #00e6ff;
+    --neon-purple: #8a5cff;
+    --accent: linear-gradient(90deg,var(--neon-cyan),var(--neon-purple),var(--neon-pink));
+    --radius:14px;
+    --max:1200px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(600px 300px at 10% 10%, rgba(124,92,255,0.06), transparent 8%),
+      radial-gradient(800px 350px at 90% 90%, rgba(0,214,255,0.03), transparent 10%),
+      linear-gradient(180deg,#02020b,#04040a 60%);
+    color:#e9f3ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+    padding:28px 18px;
+  }
+
+  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 16px}
+
+  /* Header */
+  header.site-header{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;
+    padding:12px 18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    backdrop-filter: blur(6px);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .brand .logo{
+    width:56px;height:56px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent);color:#031025;font-weight:900;font-size:20px;box-shadow:0 6px 30px rgba(124,92,255,0.12);
+  }
+  .brand .title{display:flex;flex-direction:column}
+  .brand .title .name{font-weight:800;letter-spacing:0.6px}
+  .brand .title .tag{font-size:12px;color:var(--muted);margin-top:2px}
+
+  nav.main-nav{display:flex;gap:12px;align-items:center}
+  nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:700}
+  nav a.active, nav a:hover{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); color:#fff; box-shadow:0 8px 24px rgba(2,6,23,0.5)}
+
+  .cta{padding:8px 12px;border-radius:10px;background:var(--accent);color:#051025;font-weight:800;text-decoration:none}
+
+  /* Hero */
+  .learn-hero{margin:20px 0 12px;padding:28px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:center}
+  .learn-hero .left
+  .learn-hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-0.6px}
+  .learn-hero p{margin:12px 0;color:var(--muted);max-width:58ch}
+  .hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .badge{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700;color:var(--neon-cyan);font-size:13px}
+
+  .hero-art{display:flex;align-items:center;justify-content:center}
+  .hero-art .panel{
+    width:100%;height:180px;border-radius:12px;background:linear-gradient(135deg, rgba(0,214,255,0.06), rgba(138,92,255,0.04));
+    border:1px solid rgba(255,255,255,0.02);display:grid;place-items:center;
+    color:var(--muted);
+    font-weight:700;
+    text-align:center;
+    padding:12px;
+  }
+
+  /* Grid of videos */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:20px;
+  }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03);
+    box-shadow:0 8px 30px rgba(2,6,23,0.6);
+    transition:transform .22s ease, box-shadow .22s ease;
+    overflow:hidden;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.6) }
+
+  .video-wrap{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000}
+  .video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+  .meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:8px}
+  .meta .title{font-weight:700;font-size:15px;color:#e9f3ff}
+  .meta .tagline{font-size:13px;color:var(--muted)}
+
+  /* Neon glow accent border */
+  .card::after{
+    content:"";position:absolute;inset:auto -4px -24px -4px;pointer-events:none;
+    background:linear-gradient(90deg, rgba(0,230,255,0.08), rgba(138,92,255,0.06), rgba(255,60,166,0.06));
+    filter:blur(18px);opacity:0.9;border-radius:18px;mix-blend-mode:screen;
+    transform:translateY(6px)
+  }
+
+  /* Details (accessible short description) */
+  details{margin-top:8px}
+  summary{list-style:none;cursor:pointer;padding:8px;border-radius:8px;background:rgba(255,255,255,0.01);color:var(--muted);font-weight:700}
+  details[open] summary{background:rgba(255,255,255,0.02)}
+
+  /* Footer */
+  footer.site-footer{margin-top:28px;padding:18px;border-radius:10px;text-align:center;color:var(--muted)}
+  footer .muted{color:var(--muted);font-size:14px}
+
+  /* Responsive */
+  @media (max-width:1100px){ .video-grid{grid-template-columns:repeat(2,1fr)} .learn-hero{grid-template-columns:1fr 260px} }
+  @media (max-width:720px){
+    .video-grid{grid-template-columns:1fr}
+    .learn-hero{grid-template-columns:1fr;padding:18px}
+    .hero-art{display:none}
+    header.site-header{flex-direction:column;align-items:flex-start;gap:12px}
+    nav.main-nav{order:2;width:100%;overflow:auto}
+    nav a{display:inline-block}
+  }
+
+  /* Focus for accessibility */
+  a:focus, button:focus, summary:focus { outline:3px solid rgba(0,230,255,0.12); outline-offset:2px; }
+  .sr-only{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="site-header" role="banner">
+      <a class="brand" href="index.html" aria-label="Strike homepage">
+        <img src="../assets/StrikeLogo.png" alt="Strike logo" class="logo">
+        <div class="title">
+          <span class="name">Strike</span>
+          <span class="tag">Learn HTML &amp; CSS </span>
+        </div>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="pages/about.html">About</a>
+        <a href="pages/courses.html">Courses</a>
+        <a href="pages/resources.html">Resources</a>
+        <a href="pages/contact.html">Contact</a>
+        <a class="cta" href="pages/courses.html">Get Started</a>
+      </nav>
+    </header>
+
+    <main role="main">
+      <section class="learn-hero" aria-labelledby="learn-heading">
+        <div class="left">
+          <h1 id="learn-heading">Learn HTML &amp; CSS — Curated tutorials</h1>
+          <p>Welcome to the Strike Learning Hub. These curated tutorials cover foundations, layout techniques, forms, and component design. Watch each lesson, copy the demo code, and practice by building small projects.</p>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="panel"><img src="assets/Earth.png" alt="" class="hero-illustration" height="110">Strike Studio — Watch & Code</div>
+        </div>
+      </section>
+
+      <!-- Video grid -->
+      <section class="video-grid" aria-label="Video tutorials">
+        <!-- 1 -->
+        <article class="card" aria-labelledby="v1">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/GkZN_-HMCJ8?si=RBag2EpCEEjWJjOv" title="HTML Tutorial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="meta">
+            <div class="title" id="v1">Intro to HTML — (Beginner)</div>
+            <div class="tagline">Duration: ~30m</div>
+          </div>
+          <details>
+            <summary>What you'll learn</summary>
+            <p class="muted">HTML structure, semantic tags, headings, paragraphs, links, images and basic accessibility notes.</p>
+          </details>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" aria-labelledby="v2">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/a4j9R_DvZ8M?si=1GIanZO2kOKB4eN6" title="CSS Basics" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="meta">
+            <div class="title" id="v2">CSS From Scratch</div>
+            <div class="tagline">Duration: ~45m</div>
+          </div>
+          <details>
+            <summary>What you'll learn</summary>
+            <p class="muted">Selectors, box-model, colors, typography fundamentals and basic styling patterns.</p>
+          </details>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" aria-labelledby="v3">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/k78lNSAB8VY?si=a2pjsoisUQ8fv8u4" title="Build a landing page" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="meta">
+            <div class="title" id="v3">Build a Landing Page</div>
+            <div class="tagline">Project: Hero & Features</div>
+          </div>
+          <details>
+            <summary>What you'll learn</summary>
+            <p class="muted">Responsive hero, CTAs, layout composition using Flex & Grid.</p>
+          </details>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" aria-labelledby="v4">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/7rrUVevoECg?si=pwm84pibjyyTDMeY" title="CSS Grid & Flex" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="meta">
+            <div class="title" id="v4">Grid & Flexbox Deep-dive</div>
+            <div class="tagline">Advanced layout</div>
+          </div>
+          <details>
+            <summary>What you'll learn</summary>
+            <p class="muted">Two-dimensional layouts with Grid, alignment, and practical patterns.</p>
+          </details>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" aria-labelledby="v5">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/bOoNAPpBvpU?si=fTH4I0no7YqTa7mf" title="CSS Effects" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="meta">
+            <div class="title" id="v5">CSS Effects & Animations</div>
+            <div class="tagline">Microinteractions</div>
+          </div>
+          <details>
+            <summary>What you'll learn</summary>
+            <p class="muted">Transitions, transforms, animations, and accessible motion.</p>
+          </details>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" aria-labelledby="v6">
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/HwvOyrPDqhM?si=Alp8GU3Kn-O1-qGB" title="Advanced CSS" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="meta">
+            <div class="title" id="v6">Advanced CSS Patterns</div>
+            <div class="tagline">Design systems</div>
+          </div>
+          <details>
+            <summary>What you'll learn</summary>
+            <p class="muted">CSS variables, theming, container queries and component patterns (no JS).</p>
+          </details>
+        </article>
+
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <p class="muted">&copy; 2025 Strike. A student-first platform to learn HTML &amp; CSS — Learn, practice, and build with confidence!</p>
+    </footer>
+  </div>
+</body>
+</html>
